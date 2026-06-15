@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel de Indicadores e POP — Clínica Rozy Alencar</title>
+  <style>
+    :root {
+      --bg: #f7f0e8;
+      --bg-2: #fffaf4;
+      --text: #322820;
+      --muted: #7c6b5d;
+      --line: rgba(86, 64, 43, .16);
+      --card: rgba(255, 255, 255, .78);
+      --brand: #8d6b4c;
+      --brand-2: #b89770;
+      --brand-3: #d6c0a6;
+      --rose: #c77782;
+      --olive: #8c8a62;
+      --success: #647c55;
+      --warning: #b28a3c;
+      --danger: #a45d58;
+      --shadow: 0 18px 45px rgba(88, 63, 38, .12);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(214, 192, 166, .55), transparent 34rem),
+        radial-gradient(circle at top right, rgba(199, 119, 130, .20), transparent 33rem),
+        linear-gradient(145deg, var(--bg), #fff7ed 48%, #f8eee4);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; }
+
+    .shell {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 42px 0 24px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 22px auto auto 50%;
+      width: 540px;
+      height: 540px;
+      transform: translateX(-10%);
+      background: radial-gradient(circle, rgba(255,255,255,.8), transparent 58%);
+      pointer-events: none;
+      opacity: .9;
+    }
+
+    .topbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--brand), var(--rose));
+      color: #fff;
+      box-shadow: var(--shadow);
+      font-weight: 900;
+      letter-spacing: -.04em;
+      font-size: 21px;
+    }
+
+    .eyebrow {
+      margin: 0 0 4px;
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    button, .btn {
+      appearance: none;
+      border: 1px solid rgba(104, 77, 50, .2);
+      background: rgba(255,255,255,.72);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 13px;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+
+    button:hover, .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(104, 77, 50, .34);
+      background: #fff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand), var(--rose));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 12px 26px rgba(141,107,76,.22);
+    }
+
+    .btn-primary:hover { background: linear-gradient(135deg, #7f5e40, #bd6974); }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(255,255,255,.86), rgba(255,250,244,.72));
+      border: 1px solid rgba(104, 77, 50, .14);
+      box-shadow: var(--shadow);
+      border-radius: calc(var(--radius) + 8px);
+      padding: clamp(24px, 4vw, 42px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -70px;
+      bottom: -80px;
+      border-radius: 50%;
+      background: rgba(214, 192, 166, .35);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(36px, 7vw, 76px);
+      line-height: .9;
+      letter-spacing: -.065em;
+    }
+
+    .hero-text {
+      margin: 22px 0 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.6;
+    }
+
+    .hero-quote {
+      margin-top: 26px;
+      padding: 18px 18px 18px 20px;
+      border-left: 4px solid var(--rose);
+      background: rgba(199,119,130,.08);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-weight: 800;
+      color: #513e32;
+    }
+
+    .summary-card {
+      background: rgba(255,255,255,.62);
+      border: 1px solid rgba(104, 77, 50, .16);
+      box-shadow: var(--shadow);
+      border-radius: calc(var(--radius) + 8px);
+      padding: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .summary-card h2 { margin: 0 0 12px; font-size: 20px; }
+    .summary-card p { margin: 0 0 18px; color: var(--muted); line-height: 1.55; }
+
+    .mini-list {
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .mini-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,.6);
+      border: 1px solid rgba(104,77,50,.10);
+    }
+
+    .icon {
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: rgba(184,151,112,.18);
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(247,240,232,.84);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(104,77,50,.08);
+      border-bottom: 1px solid rgba(104,77,50,.12);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 12px 0;
+      scrollbar-width: thin;
+    }
+
+    .tab {
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 10px 13px;
+      font-size: 13px;
+      background: rgba(255,255,255,.56);
+    }
+
+    .tab.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    main { padding: 28px 0 80px; }
+
+    .section { display: none; animation: show .22s ease; }
+    .section.active { display: block; }
+
+    @keyframes show {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-end;
+      margin: 12px 0 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 44px);
+      line-height: 1;
+      letter-spacing: -.045em;
+    }
+
+    .section-head p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 760px;
+    }
+
+    .pill {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      border-radius: 999px;
+      padding: 9px 12px;
+      background: rgba(255,255,255,.62);
+      border: 1px solid rgba(104,77,50,.12);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(104,77,50,.14);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 35px rgba(88,63,38,.08);
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      letter-spacing: -.02em;
+    }
+
+    .card p { color: var(--muted); line-height: 1.55; }
+
+    .metric-card {
+      min-height: 142px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .metric-card::after {
+      content: "";
+      position: absolute;
+      right: -34px;
+      top: -34px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(184,151,112,.14);
+    }
+
+    .metric-label {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .metric-value {
+      display: block;
+      margin-top: 14px;
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 950;
+      letter-spacing: -.06em;
+    }
+
+    .metric-helper { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+
+    .status {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 8px 10px;
+      background: rgba(100,124,85,.12);
+      color: #465a3a;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .03em;
+    }
+
+    .status.warn { background: rgba(178,138,60,.14); color: #76561d; }
+    .status.danger { background: rgba(164,93,88,.14); color: #7b3f3a; }
+
+    .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      background: rgba(255,255,255,.5);
+    }
+
+    th, td {
+      padding: 12px 12px;
+      border-bottom: 1px solid rgba(104,77,50,.11);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      background: rgba(246,238,228,.8);
+    }
+
+    td:last-child, th:last-child { text-align: right; }
+
+    .small-table { min-width: 420px; }
+
+    label {
+      display: block;
+      font-weight: 800;
+      font-size: 13px;
+      color: #4d3b31;
+      margin-bottom: 7px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid rgba(104,77,50,.18);
+      border-radius: 13px;
+      background: rgba(255,255,255,.86);
+      padding: 11px 12px;
+      color: var(--text);
+      outline: none;
+      font: inherit;
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: rgba(199,119,130,.62);
+      box-shadow: 0 0 0 4px rgba(199,119,130,.12);
+      background: #fff;
+    }
+
+    input[type="number"] { text-align: right; }
+    textarea { resize: vertical; min-height: 94px; line-height: 1.45; }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .input-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .input-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .formula {
+      padding: 15px;
+      border-radius: var(--radius-sm);
+      background: rgba(141,107,76,.08);
+      border: 1px solid rgba(141,107,76,.12);
+      color: #4d3b31;
+      line-height: 1.55;
+    }
+
+    .formula strong { color: var(--text); }
+
+    .progress {
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(104,77,50,.12);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand), var(--rose));
+      border-radius: 999px;
+      transition: width .22s ease;
+    }
+
+    .checklist { display: grid; gap: 10px; }
+
+    .check-row {
+      display: grid;
+      grid-template-columns: minmax(250px, 1fr) 120px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,.58);
+      border: 1px solid rgba(104,77,50,.10);
+    }
+
+    .check-title { font-weight: 750; line-height: 1.35; }
+
+    .note {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,.58);
+      border: 1px dashed rgba(104,77,50,.22);
+    }
+
+    .timeline { display: grid; gap: 13px; }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 42px minmax(0,1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .timeline-no {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: rgba(199,119,130,.13);
+      color: #8b4b54;
+      font-weight: 950;
+    }
+
+    .timeline-body {
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,.58);
+      border: 1px solid rgba(104,77,50,.10);
+    }
+
+    .timeline-body h4 { margin: 0 0 6px; }
+    .timeline-body p { margin: 0; color: var(--muted); }
+
+    .print-only { display: none; }
+
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .input-grid, .input-grid.two, .input-grid.four { grid-template-columns: 1fr 1fr; }
+      .check-row { grid-template-columns: 1fr; }
+      td:last-child, th:last-child { text-align: left; }
+    }
+
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 20px, var(--max)); }
+      .topbar, .section-head { align-items: flex-start; flex-direction: column; }
+      .actions { justify-content: flex-start; }
+      .input-grid, .input-grid.two, .input-grid.four { grid-template-columns: 1fr; }
+      h1 { font-size: 42px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .nav-wrap, .actions, .tabs, .no-print { display: none !important; }
+      .section { display: block !important; break-inside: avoid; }
+      .hero { padding-top: 0; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .card, .hero-card, .summary-card { box-shadow: none; border-color: #ddd; background: #fff; }
+      main { padding-bottom: 0; }
+      .print-only { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <div class="topbar">
+        <div class="brand-wrap">
+          <div class="logo" aria-label="Clínica Rozy Alencar">RA</div>
+          <div>
+            <p class="eyebrow">Portal de Gestão Diária</p>
+            <h2 class="brand-title">Clínica Rozy Alencar</h2>
+          </div>
+        </div>
+        <div class="actions no-print">
+          <button type="button" onclick="saveData()" class="btn-primary">Salvar preenchimento</button>
+          <button type="button" onclick="exportData()">Exportar dados</button>
+          <button type="button" onclick="window.print()">Imprimir relatório</button>
+          <button type="button" onclick="clearData()">Limpar</button>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-card">
+          <p class="eyebrow">Indicadores • Processos • Execução</p>
+          <h1>Painel de Indicadores e POP</h1>
+          <p class="hero-text">Um controle diário para enxergar se a clínica está atraindo, atendendo, vendendo, recebendo e executando com padrão.</p>
+          <div class="hero-quote">O que não é medido vira opinião. E opinião na operação costuma gerar briga, não melhoria.</div>
+        </div>
+
+        <aside class="summary-card">
+          <h2>O que a Rose acompanha aqui</h2>
+          <p>Três frentes simples, mas decisivas: comercial, financeiro e cumprimento dos processos.</p>
+          <ul class="mini-list">
+            <li><span class="icon">📈</span><span><strong>Comercial:</strong> leads, agendamentos, comparecimento, fechamento e motivo de perda.</span></li>
+            <li><span class="icon">💰</span><span><strong>Financeiro:</strong> faturamento vendido, dinheiro recebido, descontos, taxas e lucro estimado.</span></li>
+            <li><span class="icon">✅</span><span><strong>POP:</strong> execução do padrão antes, durante e depois dos atendimentos.</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap no-print" aria-label="Navegação do painel">
+    <div class="shell">
+      <div class="tabs">
+        <button class="tab active" data-target="visao">Visão geral</button>
+        <button class="tab" data-target="comercial">Comercial</button>
+        <button class="tab" data-target="financeiro">Financeiro</button>
+        <button class="tab" data-target="pop">Checklist POP</button>
+        <button class="tab" data-target="relatorio">Relatório diário</button>
+        <button class="tab" data-target="semanal">Reunião semanal</button>
+        <button class="tab" data-target="evolucao">Evolução semanal</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <section id="visao" class="section active">
+      <div class="section-head">
+        <div>
+          <span class="pill">Hoje</span>
+          <h2>Visão geral da operação</h2>
+          <p>Preencha os dados do dia nas abas seguintes. Os principais indicadores aparecem aqui automaticamente.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="card metric-card">
+          <p class="metric-label">Conversão lead → agendamento</p>
+          <span id="mAgendamento" class="metric-value">0%</span>
+          <p class="metric-helper">Leads que agendaram ÷ leads recebidos</p>
+        </article>
+        <article class="card metric-card">
+          <p class="metric-label">Comparecimento</p>
+          <span id="mComparecimento" class="metric-value">0%</span>
+          <p class="metric-helper">Compareceram ÷ avaliações marcadas</p>
+        </article>
+        <article class="card metric-card">
+          <p class="metric-label">Conversão pós-avaliação</p>
+          <span id="mPosAvaliacao" class="metric-value">0%</span>
+          <p class="metric-helper">Fecharam ÷ pacientes avaliados</p>
+        </article>
+        <article class="card metric-card">
+          <p class="metric-label">Execução dos POPs</p>
+          <span id="mPop" class="metric-value">0%</span>
+          <p id="popStatus" class="status danger">Processo não seguido</p>
+        </article>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:18px;">
+        <article class="card">
+          <h3>📌 Taxa geral de conversão</h3>
+          <span id="mGeral" class="metric-value">0%</span>
+          <div class="progress"><div id="barGeral" class="bar"></div></div>
+          <p>Pacientes que fecharam ÷ leads recebidos.</p>
+        </article>
+        <article class="card">
+          <h3>💵 Lucro bruto estimado</h3>
+          <span id="mLucro" class="metric-value">R$ 0,00</span>
+          <p>Valor recebido menos descontos, taxas e custos diretos.</p>
+        </article>
+        <article class="card">
+          <h3>📍 Próximo ajuste</h3>
+          <p id="diagnosticoRapido">Comece preenchendo os dados comerciais e o checklist. Clareza primeiro. Cobrança depois.</p>
+        </article>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:18px;">
+        <article class="card">
+          <h3>10 indicadores principais para a Rose</h3>
+          <div class="timeline">
+            <div class="timeline-item"><div class="timeline-no">1</div><div class="timeline-body"><h4>Leads recebidos</h4><p>Mostra o volume real de oportunidades entrando.</p></div></div>
+            <div class="timeline-item"><div class="timeline-no">2</div><div class="timeline-body"><h4>Tempo de resposta</h4><p>Quanto mais rápido o atendimento, menor a chance de perda.</p></div></div>
+            <div class="timeline-item"><div class="timeline-no">3</div><div class="timeline-body"><h4>Agendamentos e comparecimentos</h4><p>Mostram se a equipe está convertendo interesse em presença.</p></div></div>
+            <div class="timeline-item"><div class="timeline-no">4</div><div class="timeline-body"><h4>Fechamentos e motivos de perda</h4><p>Mostram se o problema está na oferta, na condução ou no perfil do lead.</p></div></div>
+            <div class="timeline-item"><div class="timeline-no">5</div><div class="timeline-body"><h4>Faturamento, recebido, lucro e POP</h4><p>Mostram se o dinheiro entrou, ficou e se a operação rodou com padrão.</p></div></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Ritual diário recomendado</h3>
+          <div class="timeline">
+            <div class="timeline-item"><div class="timeline-no">A</div><div class="timeline-body"><h4>Abertura</h4><p>Conferir agenda, WhatsApp, confirmações, salas, recepção e tabela de preços.</p></div></div>
+            <div class="timeline-item"><div class="timeline-no">D</div><div class="timeline-body"><h4>Durante o dia</h4><p>Responder rápido, registrar leads, atualizar status, vender com conferência e registrar perdas.</p></div></div>
+            <div class="timeline-item"><div class="timeline-no">F</div><div class="timeline-body"><h4>Fechamento</h4><p>Registrar faturamento, recebido, pendências, follow-ups e nota de execução dos POPs.</p></div></div>
+          </div>
+          <p class="note">Regra de ouro: se não foi registrado, para a gestão não aconteceu. Dói, mas cura operação bagunçada.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="comercial" class="section">
+      <div class="section-head">
+        <div>
+          <span class="pill">Entrada • Conversão • Perda</span>
+          <h2>Indicadores comerciais diários</h2>
+          <p>O objetivo é saber quantos contatos chegaram, quantos avançaram e por que alguns não fecharam.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Controle de leads</h3>
+        <div class="input-grid four">
+          <div><label for="leadsRecebidos">Leads recebidos</label><input id="leadsRecebidos" type="number" min="0" value="0"></div>
+          <div><label for="leadsRespondidos">Leads respondidos</label><input id="leadsRespondidos" type="number" min="0" value="0"></div>
+          <div><label for="leads3min">Respondidos em até 3 min</label><input id="leads3min" type="number" min="0" value="0"></div>
+          <div><label for="leadsAgendaram">Agendaram avaliação</label><input id="leadsAgendaram" type="number" min="0" value="0"></div>
+          <div><label for="leadsNaoAgendaram">Não agendaram</label><input id="leadsNaoAgendaram" type="number" min="0" value="0"></div>
+          <div><label for="avaliacoesMarcadas">Avaliações marcadas</label><input id="avaliacoesMarcadas" type="number" min="0" value="0"></div>
+          <div><label for="avaliacoesCompareceram">Compareceram</label><input id="avaliacoesCompareceram" type="number" min="0" value="0"></div>
+          <div><label for="avaliacoesFaltaram">Faltaram</label><input id="avaliacoesFaltaram" type="number" min="0" value="0"></div>
+          <div><label for="pacientesFecharam">Fecharam protocolo</label><input id="pacientesFecharam" type="number" min="0" value="0"></div>
+          <div><label for="pacientesNaoFecharam">Não fecharam</label><input id="pacientesNaoFecharam" type="number" min="0" value="0"></div>
+          <div><label for="followups">Follow-ups realizados</label><input id="followups" type="number" min="0" value="0"></div>
+          <div><label for="tempoResposta">Tempo médio de resposta, em min</label><input id="tempoResposta" type="number" min="0" step="0.1" value="0"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-4" style="margin-top:18px;">
+        <div class="card"><h3>Lead → agendamento</h3><span id="taxaAgendamento" class="metric-value">0%</span><p class="formula"><strong>Fórmula:</strong> leads que agendaram ÷ leads recebidos × 100.</p></div>
+        <div class="card"><h3>Comparecimento</h3><span id="taxaComparecimento" class="metric-value">0%</span><p class="formula"><strong>Fórmula:</strong> avaliações que compareceram ÷ avaliações marcadas × 100.</p></div>
+        <div class="card"><h3>Pós-avaliação</h3><span id="taxaPos" class="metric-value">0%</span><p class="formula"><strong>Fórmula:</strong> pacientes que fecharam ÷ pacientes avaliados × 100.</p></div>
+        <div class="card"><h3>Conversão geral</h3><span id="taxaGeral" class="metric-value">0%</span><p class="formula"><strong>Fórmula:</strong> pacientes que fecharam ÷ leads recebidos × 100.</p></div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:18px;">
+        <article class="card">
+          <h3>Origem dos leads</h3>
+          <div class="table-wrap">
+            <table class="small-table">
+              <thead><tr><th>Origem</th><th>Quantidade</th></tr></thead>
+              <tbody id="origensTable">
+                <tr><td>Instagram</td><td><input data-origin="Instagram" type="number" min="0" value="0"></td></tr>
+                <tr><td>WhatsApp direto</td><td><input data-origin="WhatsApp direto" type="number" min="0" value="0"></td></tr>
+                <tr><td>Indicação</td><td><input data-origin="Indicação" type="number" min="0" value="0"></td></tr>
+                <tr><td>Tráfego pago</td><td><input data-origin="Tráfego pago" type="number" min="0" value="0"></td></tr>
+                <tr><td>Cliente antigo</td><td><input data-origin="Cliente antigo" type="number" min="0" value="0"></td></tr>
+                <tr><td>Fachada/presencial</td><td><input data-origin="Fachada/presencial" type="number" min="0" value="0"></td></tr>
+                <tr><td>Outros</td><td><input data-origin="Outros" type="number" min="0" value="0"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Motivos de não conversão</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Motivo</th><th>Quantidade</th></tr></thead>
+              <tbody id="motivosTable">
+                <tr><td>Achou caro</td><td><input data-loss="Achou caro" type="number" min="0" value="0"></td></tr>
+                <tr><td>Disse que vai pensar</td><td><input data-loss="Disse que vai pensar" type="number" min="0" value="0"></td></tr>
+                <tr><td>Sem dinheiro no momento</td><td><input data-loss="Sem dinheiro no momento" type="number" min="0" value="0"></td></tr>
+                <tr><td>Não respondeu mais</td><td><input data-loss="Não respondeu mais" type="number" min="0" value="0"></td></tr>
+                <tr><td>Queria apenas informação</td><td><input data-loss="Queria apenas informação" type="number" min="0" value="0"></td></tr>
+                <tr><td>Não viu valor suficiente</td><td><input data-loss="Não viu valor suficiente" type="number" min="0" value="0"></td></tr>
+                <tr><td>Não compareceu à avaliação</td><td><input data-loss="Não compareceu à avaliação" type="number" min="0" value="0"></td></tr>
+                <tr><td>Fechou com concorrente</td><td><input data-loss="Fechou com concorrente" type="number" min="0" value="0"></td></tr>
+                <tr><td>Não tinha perfil para o procedimento</td><td><input data-loss="Não tinha perfil para o procedimento" type="number" min="0" value="0"></td></tr>
+                <tr><td>Outro motivo</td><td><input data-loss="Outro motivo" type="number" min="0" value="0"></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note"><strong>Pergunta-chave para “vou pensar”:</strong><br>“Claro, entendo. Só para eu conseguir te orientar melhor: sua dúvida maior ficou em relação ao valor, ao procedimento, ao resultado ou ao melhor momento para começar?”</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="financeiro" class="section">
+      <div class="section-head">
+        <div>
+          <span class="pill">Vendido • Recebido • Ficou</span>
+          <h2>Indicadores financeiros diários</h2>
+          <p>Dinheiro entrando não é o mesmo que dinheiro ficando. Aqui a clínica separa faturamento, caixa e lucro estimado.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>Controle financeiro diário</h3>
+          <div class="input-grid two">
+            <div><label for="faturamentoBruto">Faturamento bruto vendido</label><input id="faturamentoBruto" type="number" min="0" step="0.01" value="0"></div>
+            <div><label for="valorRecebido">Valor recebido no dia</label><input id="valorRecebido" type="number" min="0" step="0.01" value="0"></div>
+            <div><label for="valorAReceber">Valor vendido a receber</label><input id="valorAReceber" type="number" min="0" step="0.01" value="0"></div>
+            <div><label for="descontos">Descontos concedidos</label><input id="descontos" type="number" min="0" step="0.01" value="0"></div>
+            <div><label for="taxasCartao">Taxas de cartão estimadas</label><input id="taxasCartao" type="number" min="0" step="0.01" value="0"></div>
+            <div><label for="custosDiretos">Custos diretos dos procedimentos</label><input id="custosDiretos" type="number" min="0" step="0.01" value="0"></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Resultado estimado</h3>
+          <div class="grid grid-2">
+            <div>
+              <p class="metric-label">Lucro bruto estimado</p>
+              <span id="lucroEstimado" class="metric-value">R$ 0,00</span>
+            </div>
+            <div>
+              <p class="metric-label">Margem estimada</p>
+              <span id="margemEstimada" class="metric-value">0%</span>
+            </div>
+          </div>
+          <div class="progress"><div id="barMargem" class="bar"></div></div>
+          <p class="note">Cálculo usado: valor recebido − descontos − taxas − custos diretos. Para lucro real, a clínica ainda precisa considerar custos fixos, comissão e despesas operacionais.</p>
+        </article>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:18px;">
+        <div class="card"><h3>Faturamento vendido</h3><p>Valor total das vendas fechadas. Mostra produção comercial.</p></div>
+        <div class="card"><h3>Valor recebido</h3><p>Dinheiro que realmente entrou no caixa. Mostra fôlego financeiro.</p></div>
+        <div class="card"><h3>Lucro estimado</h3><p>O que sobra depois de retirar custos diretos, taxas e descontos. Mostra saúde, não vaidade.</p></div>
+      </div>
+    </section>
+
+    <section id="pop" class="section">
+      <div class="section-head">
+        <div>
+          <span class="pill">Padrão • Disciplina • Melhoria</span>
+          <h2>Checklist diário de cumprimento dos POPs</h2>
+          <p>Marque cada item como Sim, Parcial, Não ou N/A. A nota de execução é calculada automaticamente.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card metric-card">
+          <p class="metric-label">Nota de execução do POP</p>
+          <span id="popScore" class="metric-value">0%</span>
+          <p id="popClass" class="status danger">Processo não está sendo seguido</p>
+        </article>
+        <article class="card">
+          <h3>Modelo de pontuação</h3>
+          <p class="formula"><strong>Sim:</strong> 1 ponto<br><strong>Parcial:</strong> 0,5 ponto<br><strong>Não:</strong> 0 ponto<br><strong>N/A:</strong> não entra na conta</p>
+        </article>
+        <article class="card">
+          <h3>Classificação</h3>
+          <p>90% a 100%: Excelente<br>75% a 89%: Bom, mas precisa ajustar<br>60% a 74%: Atenção<br>Abaixo de 60%: Processo não está sendo seguido</p>
+        </article>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <h3>Itens avaliados</h3>
+        <div id="checklist" class="checklist"></div>
+      </div>
+    </section>
+
+    <section id="relatorio" class="section">
+      <div class="section-head">
+        <div>
+          <span class="pill">Fechamento do dia</span>
+          <h2>Relatório diário simples</h2>
+          <p>Use esta área no final do expediente. Ela transforma o dia em aprendizado, não em achismo.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>Identificação</h3>
+          <div class="input-grid two">
+            <div><label for="dataRelatorio">Data</label><input id="dataRelatorio" type="date"></div>
+            <div><label for="responsavel">Responsável pelo preenchimento</label><input id="responsavel" type="text" placeholder="Laysa, Celiane ou responsável"></div>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Resumo automático</h3>
+          <p id="resumoAuto">Preencha os dados comerciais e financeiros para gerar o resumo do dia.</p>
+        </article>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:18px;">
+        <article class="card">
+          <h3>Principais motivos de perda</h3>
+          <textarea id="motivosPerdaTexto" placeholder="1.\n2.\n3."></textarea>
+        </article>
+        <article class="card">
+          <h3>O que funcionou hoje?</h3>
+          <textarea id="funcionou" placeholder="Liste os acertos do dia."></textarea>
+        </article>
+        <article class="card">
+          <h3>O que não funcionou?</h3>
+          <textarea id="naoFuncionou" placeholder="Liste gargalos, atrasos, perdas ou falhas."></textarea>
+        </article>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <h3>O que precisa ser corrigido amanhã?</h3>
+        <textarea id="corrigirAmanha" placeholder="Transforme o problema em uma ação objetiva para amanhã."></textarea>
+      </div>
+    </section>
+
+    <section id="semanal" class="section">
+      <div class="section-head">
+        <div>
+          <span class="pill">Revisão com liderança</span>
+          <h2>Roteiro da reunião semanal</h2>
+          <p>Denylson e Rosi acompanham a evolução. Laysa e Celiane apresentam dados. A conversa sai da cobrança pessoal e entra no processo.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>📈 Comercial</h3>
+          <ul>
+            <li>Quantos leads chegaram na semana?</li>
+            <li>Quantos agendaram?</li>
+            <li>Quantos compareceram?</li>
+            <li>Quantos fecharam?</li>
+            <li>Qual foi a taxa de conversão?</li>
+            <li>Qual foi o principal motivo de perda?</li>
+            <li>Quem precisa receber follow-up?</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>💰 Financeiro</h3>
+          <ul>
+            <li>Quanto foi vendido?</li>
+            <li>Quanto entrou de dinheiro?</li>
+            <li>Quanto ainda está a receber?</li>
+            <li>Quanto foi dado de desconto?</li>
+            <li>Quanto foi perdido em taxa?</li>
+            <li>Qual foi o lucro estimado?</li>
+            <li>Quais procedimentos deram mais retorno?</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>✅ Processos</h3>
+          <ul>
+            <li>O POP foi cumprido?</li>
+            <li>Onde houve falha?</li>
+            <li>Qual etapa gerou retrabalho?</li>
+            <li>O que a equipe ainda não está seguindo?</li>
+            <li>Qual processo precisa ser ajustado?</li>
+            <li>Quem precisa ser treinado novamente?</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="evolucao" class="section">
+      <div class="section-head">
+        <div>
+          <span class="pill">4 semanas</span>
+          <h2>Quadro de evolução semanal</h2>
+          <p>Use este quadro para visualizar progresso. Melhorar processo é como ajustar rota: pequeno desvio diário vira destino diferente no fim do mês.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Indicador</th><th>Semana 1</th><th>Semana 2</th><th>Semana 3</th><th>Semana 4</th></tr>
+            </thead>
+            <tbody id="evolucaoTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <h3>Próxima melhoria recomendada</h3>
+        <p>Criar uma planilha oficial com quatro abas: <strong>Leads e Vendas</strong>, <strong>Financeiro</strong>, <strong>Checklist POP</strong> e <strong>Resumo Semanal</strong>.</p>
+        <p class="note">Onde existe clareza, a cobrança deixa de ser pessoal e passa a ser processo.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Clínica Rozy Alencar • Painel de gestão diária • Comercial, financeiro e POP</p>
+    </footer>
+  </main>
+
+  <script>
+    const storageKey = 'portal-indicadores-clinica-rozy-v1';
+
+    const checklistItems = [
+      'WhatsApp foi respondido em até 3 minutos',
+      'Todos os leads foram registrados',
+      'Todos os pacientes agendados foram confirmados',
+      'Todos os pacientes presenciais foram cadastrados',
+      'Todos os status foram atualizados',
+      'Todas as avaliações tiveram registro de resultado',
+      'Pacientes que não fecharam entraram em follow-up',
+      'Pós-atendimento foi realizado',
+      'Valores foram conferidos antes da venda',
+      'Taxas da maquininha foram consideradas',
+      'Sala foi conferida antes do atendimento',
+      'Sala foi limpa e organizada após atendimento',
+      'Não houve conversa sensível em voz alta na recepção',
+      'Pendências foram anotadas',
+      'Casos críticos foram comunicados à liderança'
+    ];
+
+    const evolucaoIndicadores = [
+      'Leads recebidos', 'Agendamentos', 'Comparecimentos', 'Fechamentos',
+      'Taxa de conversão', 'Faturamento vendido', 'Valor recebido', 'Lucro estimado',
+      'Nota de execução do POP', 'Follow-ups realizados', 'Erros operacionais'
+    ];
+
+    function money(value) {
+      return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function numberValue(id) {
+      const el = document.getElementById(id);
+      return Number(el?.value || 0);
+    }
+
+    function percent(num, den) {
+      if (!den || den <= 0) return 0;
+      return Math.max(0, (num / den) * 100);
+    }
+
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+
+    function setWidth(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.style.width = Math.min(100, Math.max(0, value)) + '%';
+    }
+
+    function buildChecklist() {
+      const wrap = document.getElementById('checklist');
+      wrap.innerHTML = checklistItems.map((item, index) => `
+        <div class="check-row">
+          <div class="check-title">${index + 1}. ${item}</div>
+          <select id="pop_${index}" data-pop>
+            <option value="na">Não se aplica</option>
+            <option value="1">Sim</option>
+            <option value="0.5">Parcial</option>
+            <option value="0">Não</option>
+          </select>
+          <input id="obs_${index}" type="text" placeholder="Observação" data-observation>
+        </div>`).join('');
+    }
+
+    function buildEvolucao() {
+      const tbody = document.getElementById('evolucaoTable');
+      tbody.innerHTML = evolucaoIndicadores.map((item, row) => `
+        <tr>
+          <td>${item}</td>
+          <td><input id="ev_${row}_1" data-evolution type="text"></td>
+          <td><input id="ev_${row}_2" data-evolution type="text"></td>
+          <td><input id="ev_${row}_3" data-evolution type="text"></td>
+          <td><input id="ev_${row}_4" data-evolution type="text"></td>
+        </tr>`).join('');
+    }
+
+    function calculatePop() {
+      const selects = [...document.querySelectorAll('[data-pop]')];
+      let points = 0;
+      let possible = 0;
+      selects.forEach(select => {
+        if (select.value !== 'na') {
+          points += Number(select.value);
+          possible += 1;
+        }
+      });
+      const score = possible ? (points / possible) * 100 : 0;
+      const rounded = Math.round(score);
+      setText('popScore', rounded + '%');
+      setText('mPop', rounded + '%');
+
+      const status = document.getElementById('popClass');
+      const status2 = document.getElementById('popStatus');
+      let label = 'Processo não está sendo seguido';
+      let className = 'status danger';
+      if (rounded >= 90) { label = 'Excelente'; className = 'status'; }
+      else if (rounded >= 75) { label = 'Bom, mas precisa ajustar'; className = 'status'; }
+      else if (rounded >= 60) { label = 'Atenção'; className = 'status warn'; }
+      if (status) { status.textContent = label; status.className = className; }
+      if (status2) { status2.textContent = label; status2.className = className; }
+      return rounded;
+    }
+
+    function calculate() {
+      const leads = numberValue('leadsRecebidos');
+      const agendaram = numberValue('leadsAgendaram');
+      const marcadas = numberValue('avaliacoesMarcadas');
+      const compareceram = numberValue('avaliacoesCompareceram');
+      const fecharam = numberValue('pacientesFecharam');
+      const recebidos = numberValue('valorRecebido');
+      const faturamento = numberValue('faturamentoBruto');
+      const descontos = numberValue('descontos');
+      const taxas = numberValue('taxasCartao');
+      const custos = numberValue('custosDiretos');
+
+      const taxaAg = percent(agendaram, leads);
+      const taxaComp = percent(compareceram, marcadas);
+      const taxaPos = percent(fecharam, compareceram);
+      const taxaG = percent(fecharam, leads);
+      const lucro = recebidos - descontos - taxas - custos;
+      const margem = percent(lucro, recebidos || faturamento);
+      const pop = calculatePop();
+
+      setText('taxaAgendamento', Math.round(taxaAg) + '%');
+      setText('taxaComparecimento', Math.round(taxaComp) + '%');
+      setText('taxaPos', Math.round(taxaPos) + '%');
+      setText('taxaGeral', Math.round(taxaG) + '%');
+      setText('mAgendamento', Math.round(taxaAg) + '%');
+      setText('mComparecimento', Math.round(taxaComp) + '%');
+      setText('mPosAvaliacao', Math.round(taxaPos) + '%');
+      setText('mGeral', Math.round(taxaG) + '%');
+      setText('lucroEstimado', money(lucro));
+      setText('mLucro', money(lucro));
+      setText('margemEstimada', Math.round(margem) + '%');
+      setWidth('barGeral', taxaG);
+      setWidth('barMargem', margem);
+
+      let diag = 'Comece preenchendo os dados comerciais e o checklist. Clareza primeiro. Cobrança depois.';
+      if (leads > 0 && agendaram === 0) diag = 'Há leads entrando, mas não há agendamento. O gargalo provável está na abordagem inicial ou velocidade de resposta.';
+      else if (marcadas > 0 && compareceram / marcadas < 0.7) diag = 'O comparecimento está baixo. Reforce confirmação, lembrete e valor percebido antes da avaliação.';
+      else if (compareceram > 0 && fecharam / compareceram < 0.3) diag = 'A avaliação está acontecendo, mas o fechamento está baixo. Revise condução, oferta, objeções e percepção de valor.';
+      else if (pop < 75) diag = 'O POP ainda não virou cultura. Antes de cobrar mais venda, ajuste o chão da operação.';
+      else if (leads > 0) diag = 'A operação já tem dados suficientes para uma boa conversa semanal. Agora é ajustar o que trava a execução.';
+      setText('diagnosticoRapido', diag);
+
+      const resumo = `Comercial: ${leads} leads, ${agendaram} agendamentos, ${compareceram} avaliações realizadas e ${fecharam} vendas fechadas. Financeiro: ${money(faturamento)} vendido, ${money(recebidos)} recebido e ${money(lucro)} de lucro bruto estimado. POP: ${pop}% de execução.`;
+      setText('resumoAuto', resumo);
+    }
+
+    function collectData() {
+      const data = {};
+      document.querySelectorAll('input, textarea, select').forEach(el => {
+        if (el.id) data[el.id] = el.value;
+      });
+      return data;
+    }
+
+    function applyData(data) {
+      Object.entries(data || {}).forEach(([id, value]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = value;
+      });
+      calculate();
+    }
+
+    function saveData() {
+      localStorage.setItem(storageKey, JSON.stringify(collectData()));
+      alert('Preenchimento salvo neste navegador.');
+    }
+
+    function loadData() {
+      const raw = localStorage.getItem(storageKey);
+      if (raw) {
+        try { applyData(JSON.parse(raw)); } catch (error) { console.warn(error); }
+      }
+    }
+
+    function clearData() {
+      if (!confirm('Deseja limpar todos os campos deste painel?')) return;
+      localStorage.removeItem(storageKey);
+      document.querySelectorAll('input, textarea, select').forEach(el => {
+        if (el.type === 'date') el.value = new Date().toISOString().slice(0, 10);
+        else if (el.tagName === 'SELECT') el.value = 'na';
+        else if (el.type === 'number') el.value = 0;
+        else el.value = '';
+      });
+      calculate();
+    }
+
+    function exportData() {
+      const data = collectData();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const date = document.getElementById('dataRelatorio').value || new Date().toISOString().slice(0,10);
+      a.href = url;
+      a.download = `indicadores-clinica-rozy-${date}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function setupTabs() {
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById(tab.dataset.target).classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    document.addEventListener('input', calculate);
+    document.addEventListener('change', calculate);
+    document.addEventListener('DOMContentLoaded', () => {
+      buildChecklist();
+      buildEvolucao();
+      setupTabs();
+      const dateInput = document.getElementById('dataRelatorio');
+      if (dateInput && !dateInput.value) dateInput.value = new Date().toISOString().slice(0,10);
+      loadData();
+      calculate();
+    });
+  </script>
+</body>
+</html>
